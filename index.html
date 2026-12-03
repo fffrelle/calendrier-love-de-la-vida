@@ -1,0 +1,698 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#3d0a17">
+<title>Le calendrier du love de la vida</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;0,9..144,800;1,9..144,600&family=Nunito:wght@500;700;800&family=Caveat:wght@600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bordeaux-900:#2a0610;
+    --bordeaux-800:#3d0a17;
+    --bordeaux-700:#5a0f22;
+    --bordeaux-600:#74152d;
+    --bordeaux-500:#8e1c39;
+    --rose:#e8a3b0;
+    --cream:#fbefe3;
+    --gold:#e6b85c;
+    --gold-soft:#f3d79a;
+    --pine:#1f4d3a;
+    --pine-light:#2f6b52;
+    --ink:#2a0610;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+  button{touch-action:manipulation}
+  html,body{min-height:100%}
+  body{
+    font-family:"Nunito",system-ui,sans-serif;
+    color:var(--cream);
+    background:
+      radial-gradient(1200px 600px at 50% -10%, var(--bordeaux-500) 0%, transparent 60%),
+      radial-gradient(800px 500px at 100% 100%, var(--bordeaux-600) 0%, transparent 60%),
+      var(--bordeaux-800);
+    background-attachment:fixed;
+    overflow-x:hidden;
+    padding-bottom:env(safe-area-inset-bottom);
+  }
+  /* motif de fond : petites pattes de chat + étoiles */
+  body::before{
+    content:"";position:fixed;inset:0;pointer-events:none;opacity:.07;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120' viewBox='0 0 120 120'%3E%3Cg fill='%23fbefe3'%3E%3Cellipse cx='30' cy='38' rx='9' ry='7'/%3E%3Ccircle cx='19' cy='26' r='4'/%3E%3Ccircle cx='27' cy='21' r='4'/%3E%3Ccircle cx='36' cy='22' r='4'/%3E%3Ccircle cx='42' cy='29' r='4'/%3E%3Cpath d='M90 80l3 7 7 1-5 5 1 7-6-3-6 3 1-7-5-5 7-1z'/%3E%3C/g%3E%3C/svg%3E");
+  }
+
+  /* ---------- neige ---------- */
+  .snow{position:fixed;inset:0;pointer-events:none;z-index:50;overflow:hidden}
+  .flake{position:absolute;top:-10px;color:#fff;opacity:.8;animation:fall linear infinite;user-select:none}
+  @keyframes fall{
+    to{transform:translateY(110vh) translateX(var(--drift,20px)) rotate(360deg)}
+  }
+
+  /* ---------- guirlande ---------- */
+  .garland{position:relative;height:44px;padding-top:env(safe-area-inset-top);box-sizing:content-box;width:100%;overflow:hidden}
+  .garland svg{width:100%;height:100%;display:block}
+  .bulb{animation:twinkle 2.4s ease-in-out infinite}
+  .bulb:nth-child(2n){animation-delay:.6s}
+  .bulb:nth-child(3n){animation-delay:1.2s}
+  @keyframes twinkle{50%{opacity:.35}}
+
+  /* ---------- header ---------- */
+  header{
+    max-width:480px;margin:0 auto;padding:4px 16px 0;
+    display:grid;grid-template-columns:1fr 1fr;grid-template-areas:"title title" "l r";
+    align-items:center;row-gap:2px;
+  }
+  .title-block{grid-area:title}
+  .can-wrap.left{grid-area:l}
+  .can-wrap.right{grid-area:r}
+  .title-block{text-align:center;position:relative}
+  .eyebrow{
+    font-family:"Caveat",cursive;font-size:22px;color:var(--gold-soft);
+    letter-spacing:.5px;
+  }
+  h1{
+    font-family:"Fraunces",serif;font-weight:800;line-height:.95;
+    font-size:clamp(34px,10.5vw,46px);
+    color:var(--cream);
+    text-shadow:0 3px 0 var(--bordeaux-900), 0 0 40px rgba(230,184,92,.25);
+  }
+  h1 em{font-style:italic;color:var(--gold);font-weight:600}
+  .subtitle{margin-top:10px;font-size:15px;color:var(--rose);font-weight:700}
+
+  .can-wrap{display:flex;justify-content:center;position:relative}
+  .can{
+    width:82px;height:auto;
+    filter:drop-shadow(0 14px 18px rgba(0,0,0,.45));
+    animation:bob 4s ease-in-out infinite;
+    transform-origin:50% 90%;
+  }
+  .can-wrap.right .can{animation-delay:-2s}
+  .can-wrap.left .can{rotate:-10deg}
+  .can-wrap.right .can{rotate:10deg}
+  @keyframes bob{50%{transform:translateY(-10px)}}
+  .can-hat{position:absolute;top:-9%;width:48px;height:auto;aspect-ratio:100/70;left:50%;translate:-40% 0;pointer-events:none;z-index:2}
+  .can-wrap.left .can-hat{rotate:-18deg}
+  .can-wrap.right .can-hat{rotate:14deg;translate:-50% 0}
+  .can-svg{display:none}
+  .can-wrap.fallback img{display:none}
+  .can-wrap.fallback .can-svg{display:block}
+
+  /* ---------- chats décoratifs ---------- */
+  .cats-row{
+    max-width:480px;margin:8px auto 0;padding:0 16px;
+    display:flex;justify-content:space-between;align-items:flex-end;height:50px;
+  }
+  .cat-peek{width:64px;height:50px}
+  .cat-peek .tail{transform-origin:70px 56px;animation:wag 1.8s ease-in-out infinite}
+  @keyframes wag{50%{transform:rotate(18deg)}}
+  .progress{
+    font-family:"Caveat",cursive;font-size:22px;color:var(--gold-soft);text-align:center;
+    align-self:center;
+  }
+
+
+  /* ---------- countdown ---------- */
+  .countdown{
+    max-width:448px;margin:6px auto 12px;
+    display:flex;align-items:center;justify-content:center;gap:10px;
+    background:var(--cream);color:var(--bordeaux-800);
+    border:2px solid var(--gold);border-radius:999px;
+    padding:8px 16px;box-shadow:0 6px 0 var(--bordeaux-900);
+  }
+  .countdown .cd-label{font-family:"Caveat",cursive;font-size:20px;line-height:1;color:var(--bordeaux-500)}
+  .countdown .cd-time{display:flex;gap:4px;font-family:"Fraunces",serif;font-weight:800;font-size:22px;font-variant-numeric:tabular-nums}
+  .countdown .cd-time span{background:var(--bordeaux-700);color:var(--cream);border-radius:8px;padding:2px 6px;min-width:36px;text-align:center}
+  .countdown .cd-time i{font-style:normal;color:var(--bordeaux-500)}
+  .countdown.done .cd-time{display:none}
+  .countdown-wrap{padding:0 16px}
+
+
+  /* ---------- écran mot de passe ---------- */
+  body.locked-site{overflow:hidden}
+  body.locked-site > :not(.gate):not(.snow):not(svg){filter:blur(10px);pointer-events:none;user-select:none}
+  .gate{
+    position:fixed;inset:0;z-index:200;display:none;align-items:center;justify-content:center;
+    padding:24px 16px;background:rgba(42,6,16,.55);
+  }
+  body.locked-site .gate{display:flex}
+  .gate-card{
+    width:min(380px,100%);background:var(--cream);color:var(--ink);
+    border:3px solid var(--gold);border-radius:24px;padding:64px 22px 24px;text-align:center;position:relative;
+    box-shadow:0 30px 80px rgba(0,0,0,.6);
+  }
+  .gate-card .card-cat{position:absolute;top:-62px;left:50%;translate:-50% 0;width:120px;height:120px}
+  .gate-card h2{font-family:"Fraunces",serif;font-weight:800;font-size:26px;line-height:1.1;color:var(--bordeaux-800)}
+  .gate-card p{font-family:"Caveat",cursive;font-size:22px;color:var(--bordeaux-500);margin:6px 0 16px}
+  .gate-card input{
+    width:100%;font:700 17px "Nunito",sans-serif;padding:14px 16px;border-radius:14px;
+    border:2px solid var(--bordeaux-500);background:#fff;color:var(--ink);text-align:center;outline:none;
+  }
+  .gate-card input:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(230,184,92,.4)}
+  .gate-card button{
+    margin-top:12px;width:100%;border:none;cursor:pointer;
+    background:var(--bordeaux-600);color:var(--cream);font:800 16px "Nunito",sans-serif;
+    padding:14px;border-radius:999px;box-shadow:0 4px 0 var(--bordeaux-900);
+  }
+  .gate-card button:disabled{opacity:.7}
+  .gate-err{min-height:22px;margin-top:10px;font-weight:700;font-size:14px;color:#b3122f}
+  .gate-card.shake{animation:shake .4s}
+
+  /* ---------- grille ---------- */
+  main{max-width:480px;margin:0 auto;padding:0 16px 32px}
+  .board{
+    background:linear-gradient(180deg,var(--bordeaux-700),var(--bordeaux-800));
+    border:2px solid rgba(230,184,92,.45);
+    border-radius:22px;
+    padding:12px;
+    box-shadow:0 30px 60px -20px rgba(0,0,0,.6), inset 0 0 0 6px rgba(42,6,16,.5);
+    position:relative;
+  }
+  .grid{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:10px;
+  }
+  .cell{
+    position:relative;aspect-ratio:1/1;perspective:900px;
+  }
+  .cell.special{grid-column:1/-1;aspect-ratio:auto;height:118px}
+  .cell.special .door .num{width:auto;height:64%;max-width:none}
+  .cell.special .xmas{position:relative;z-index:2;margin-left:12px;font-family:"Caveat",cursive;font-size:30px;color:var(--cream);text-shadow:0 2px 0 rgba(0,0,0,.35);background:var(--bordeaux-800);padding:0 12px;border-radius:999px;box-shadow:0 0 0 3px var(--gold)}
+  .cell.special .door{box-shadow:0 6px 0 rgba(0,0,0,.25),0 0 0 3px var(--gold),0 0 24px rgba(230,184,92,.6)}
+  .cell.special .door .num::after{content:"★";position:absolute;top:-30%;font-size:.5em;color:var(--gold)}
+
+  /* intérieur (révélé) */
+  .inside{
+    position:absolute;inset:0;border-radius:14px;
+    background:var(--cream);color:var(--ink);
+    display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;
+    box-shadow:inset 0 4px 14px rgba(0,0,0,.25);
+    padding:8px;text-align:center;overflow:hidden;
+  }
+  .inside .mini-cat{width:46%;max-width:70px}
+  .inside small{font-family:"Caveat",cursive;font-size:16px;color:var(--bordeaux-600);line-height:1}
+
+  /* porte */
+  .door{
+    position:absolute;inset:0;border-radius:14px;cursor:pointer;
+    transform-origin:left center;
+    transition:transform .9s cubic-bezier(.3,1.4,.5,1), box-shadow .3s;
+    transform-style:preserve-3d;
+    border:none;font:inherit;color:inherit;
+    background:var(--door-bg);
+    box-shadow:0 6px 0 rgba(0,0,0,.25), 0 10px 20px -6px rgba(0,0,0,.5);
+    display:flex;align-items:center;justify-content:center;
+    overflow:visible;
+  }
+  .door::before{ /* ruban vertical */
+    content:"";position:absolute;top:0;bottom:0;left:50%;width:14%;translate:-50% 0;
+    background:var(--ribbon);opacity:.9;
+  }
+  .door::after{ /* ruban horizontal */
+    content:"";position:absolute;left:0;right:0;top:50%;height:14%;translate:0 -50%;
+    background:var(--ribbon);opacity:.9;
+  }
+  .door .num{
+    position:relative;z-index:2;
+    font-family:"Fraunces",serif;font-weight:800;
+    font-size:26px;
+    color:var(--cream);
+    width:62%;aspect-ratio:1/1;max-width:72px;
+    display:grid;place-items:center;border-radius:50%;
+    background:var(--num-bg);
+    box-shadow:0 0 0 3px var(--ribbon), 0 4px 10px rgba(0,0,0,.35);
+  }
+  .door .knob{
+    position:absolute;right:9%;top:50%;width:7%;aspect-ratio:1;border-radius:50%;
+    background:var(--gold);z-index:3;translate:0 -50%;box-shadow:0 1px 2px rgba(0,0,0,.4);
+  }
+  @media (hover:hover){.door:hover:not(.locked){transform:rotateY(-14deg)}}
+  .door:active:not(.locked){transform:rotateY(-10deg)}
+  .door:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+  .cell.open .door{transform:rotateY(-108deg);box-shadow:none;pointer-events:none}
+  .cell.open .inside{cursor:pointer}
+
+  .door .lock{display:none}
+  .door.locked{cursor:not-allowed;filter:saturate(.5) brightness(.72)}
+  .door.locked .lock{
+    display:block;position:absolute;bottom:5%;right:6%;z-index:4;font-size:12px;opacity:.9
+  }
+  .door.locked .knob{display:none}
+  .door.ready{box-shadow:0 6px 0 rgba(0,0,0,.25),0 0 0 2px var(--gold-soft),0 0 14px rgba(230,184,92,.45)}
+  .door.today{animation:pulse 1.6s ease-in-out infinite}
+  @keyframes pulse{50%{box-shadow:0 6px 0 rgba(0,0,0,.25),0 0 0 4px var(--gold),0 0 30px var(--gold)}}
+  .door.shake{animation:shake .4s}
+  @keyframes shake{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+
+  /* 4 styles de paquets */
+  .s0{--door-bg:linear-gradient(135deg,#a3213f,#7a1430);--ribbon:var(--gold);--num-bg:var(--bordeaux-800)}
+  .s1{--door-bg:linear-gradient(135deg,var(--pine-light),var(--pine));--ribbon:#c9303f;--num-bg:#173a2c}
+  .s2{--door-bg:repeating-linear-gradient(45deg,#f6e6d4 0 12px,#e9cfb5 12px 24px);--ribbon:#a3213f;--num-bg:var(--bordeaux-600)}
+  .s3{--door-bg:linear-gradient(135deg,#d9a441,#b37d22);--ribbon:var(--bordeaux-600);--num-bg:var(--bordeaux-700)}
+  .s2 .num{color:var(--cream)}
+
+  /* ---------- modal ---------- */
+  .modal{
+    position:fixed;inset:0;z-index:100;display:none;align-items:center;justify-content:center;
+    background:rgba(20,2,8,.72);backdrop-filter:blur(4px);padding:16px;
+  }
+  .modal.show{display:flex}
+  .card{
+    position:relative;width:min(420px,100%);
+    background:var(--cream);color:var(--ink);border-radius:24px;
+    padding:52px 22px 24px;text-align:center;
+    box-shadow:0 30px 80px rgba(0,0,0,.6);
+    animation:pop .55s cubic-bezier(.2,1.6,.4,1);
+    border:3px solid var(--gold);
+  }
+  @keyframes pop{from{transform:scale(.6) rotate(-4deg);opacity:0}}
+  .card .card-cat{position:absolute;top:-62px;left:50%;translate:-50% 0;width:120px}
+  .card .day{font-family:"Caveat",cursive;font-size:26px;color:var(--bordeaux-500)}
+  .card .msg{
+    font-family:"Fraunces",serif;font-weight:600;font-size:24px;
+    line-height:1.2;margin:8px 0 18px;color:var(--bordeaux-800);
+  }
+  .card .sign{font-family:"Caveat",cursive;font-size:22px;color:var(--pine)}
+  .card .close{
+    margin-top:20px;border:none;cursor:pointer;
+    background:var(--bordeaux-600);color:var(--cream);font:800 15px "Nunito",sans-serif;
+    padding:14px 24px;border-radius:999px;box-shadow:0 4px 0 var(--bordeaux-900);
+  }
+  .card .close:active{translate:0 2px;box-shadow:0 2px 0 var(--bordeaux-900)}
+  .card .x{position:absolute;top:6px;right:8px;width:44px;height:44px;background:none;border:none;font-size:28px;cursor:pointer;color:var(--bordeaux-600)}
+  .card .hearts{position:absolute;inset:0;pointer-events:none;overflow:hidden;border-radius:24px}
+  .heart{position:absolute;bottom:-20px;font-size:18px;animation:rise 2.6s ease-out forwards;opacity:0}
+  @keyframes rise{10%{opacity:1}to{transform:translateY(-480px) rotate(30deg);opacity:0}}
+
+  footer{
+    text-align:center;padding:10px 16px 36px;font-family:"Caveat",cursive;font-size:22px;color:var(--rose)
+  }
+
+  @media (prefers-reduced-motion:reduce){
+    *,*::before,*::after{animation:none!important;transition:none!important}
+  }
+</style>
+</head>
+<body class="locked-site">
+
+<div class="gate" id="gate">
+  <form class="gate-card" id="gate-form" autocomplete="off">
+    <svg class="card-cat" aria-hidden="true"><use href="#cat-santa"/></svg>
+    <h2>Le calendrier du love de la vida</h2>
+    <p>c'est privé, mot de passe stp 🐾</p>
+    <input id="gate-pw" type="password" placeholder="mot de passe" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="go" aria-label="Mot de passe">
+    <button type="submit" id="gate-btn">Ouvrir 🔓</button>
+    <div class="gate-err" id="gate-err" role="alert"></div>
+  </form>
+</div>
+
+<!-- ===================== SVG réutilisables ===================== -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <!-- Chat assis avec bonnet de Noël -->
+    <symbol id="cat-santa" viewBox="0 0 120 120">
+      <path d="M92 96c14-2 20-14 14-24" fill="none" stroke="#2a0610" stroke-width="8" stroke-linecap="round"/>
+      <ellipse cx="60" cy="88" rx="30" ry="26" fill="#2a0610"/>
+      <circle cx="60" cy="56" r="24" fill="#2a0610"/>
+      <path d="M38 46l2-22 16 14z M82 46l-2-22-16 14z" fill="#2a0610"/>
+      <path d="M41 40l1-11 8 7z M79 40l-1-11-8 7z" fill="#e8a3b0"/>
+      <ellipse cx="51" cy="56" rx="4" ry="5" fill="#e6b85c"/>
+      <ellipse cx="69" cy="56" rx="4" ry="5" fill="#e6b85c"/>
+      <ellipse cx="51" cy="57" rx="1.5" ry="4" fill="#2a0610"/>
+      <ellipse cx="69" cy="57" rx="1.5" ry="4" fill="#2a0610"/>
+      <path d="M57 64l3 3 3-3z" fill="#e8a3b0"/>
+      <path d="M60 67q-4 5-8 2 M60 67q4 5 8 2" fill="none" stroke="#fbefe3" stroke-width="1.4" stroke-linecap="round"/>
+      <path d="M40 64h-14 M40 68l-13 4 M80 64h14 M80 68l13 4" stroke="#fbefe3" stroke-width="1.2" stroke-linecap="round" opacity=".7"/>
+      <!-- bonnet -->
+      <path d="M40 38q14-30 44-22l14 22-10 4q-6-10-14-12q-14-2-34 8z" fill="#c9303f"/>
+      <rect x="36" y="34" width="48" height="10" rx="5" fill="#fbefe3" transform="rotate(-8 60 39)"/>
+      <circle cx="98" cy="38" r="6" fill="#fbefe3"/>
+      <!-- noeud -->
+      <path d="M50 82l10 5 10-5v10l-10-5-10 5z" fill="#e6b85c"/>
+    </symbol>
+
+    <!-- Petit chat endormi en boule -->
+    <symbol id="cat-sleep" viewBox="0 0 100 70">
+      <ellipse cx="50" cy="46" rx="38" ry="20" fill="#5a0f22"/>
+      <circle cx="26" cy="38" r="15" fill="#5a0f22"/>
+      <path d="M14 30l2-13 9 8z M34 26l2-12-11 6z" fill="#5a0f22"/>
+      <path d="M20 40q3 2 6 0 M29 40q3 2 6 0" stroke="#fbefe3" stroke-width="1.6" fill="none" stroke-linecap="round"/>
+      <path d="M88 46q8 14-14 18q-14 2-22-4" fill="none" stroke="#5a0f22" stroke-width="7" stroke-linecap="round"/>
+      <text x="44" y="22" font-family="Caveat,cursive" font-size="16" fill="#8e1c39">z z</text>
+    </symbol>
+
+    <!-- Bonnet de Noël seul (pour les canettes) -->
+    <symbol id="santa-hat" viewBox="0 0 100 70">
+      <path d="M10 56q14-48 60-46l22 34-12 6q-10-18-22-20q-20-2-36 30z" fill="#c9303f"/>
+      <rect x="2" y="50" width="70" height="14" rx="7" fill="#fbefe3"/>
+      <circle cx="90" cy="46" r="9" fill="#fbefe3"/>
+    </symbol>
+  </defs>
+</svg>
+
+<div class="snow" id="snow" aria-hidden="true"></div>
+
+<div class="garland" aria-hidden="true">
+  <svg viewBox="0 0 1000 56" preserveAspectRatio="none" id="garland"></svg>
+</div>
+
+<header>
+  <div class="can-wrap left" id="can-fuze">
+    <svg class="can-hat" aria-hidden="true"><use href="#santa-hat"/></svg>
+    <img class="can" src="img/fuzetea.png" alt="Canette de Fuze Tea pêche" onerror="this.parentNode.classList.add('fallback')">
+    <!-- placeholder si le PNG n'est pas encore là -->
+    <svg class="can can-svg" viewBox="0 0 80 150" aria-label="Canette de Fuze Tea pêche">
+      <defs><linearGradient id="g-fz" x1="0" x2="1"><stop offset="0" stop-color="#7a2a10"/><stop offset=".45" stop-color="#e2793a"/><stop offset="1" stop-color="#7a2a10"/></linearGradient>
+      <linearGradient id="g-metal" x1="0" x2="1"><stop offset="0" stop-color="#8a8a8a"/><stop offset=".5" stop-color="#eee"/><stop offset="1" stop-color="#8a8a8a"/></linearGradient></defs>
+      <rect x="6" y="10" width="68" height="132" rx="10" fill="url(#g-fz)"/>
+      <rect x="10" y="2" width="60" height="12" rx="5" fill="url(#g-metal)"/>
+      <rect x="10" y="138" width="60" height="10" rx="5" fill="url(#g-metal)"/>
+      <text x="40" y="70" text-anchor="middle" font-family="Fraunces,serif" font-weight="800" font-size="20" fill="#fff">FUZE</text>
+      <text x="40" y="90" text-anchor="middle" font-family="Fraunces,serif" font-weight="800" font-size="16" fill="#fff">TEA</text>
+      <circle cx="40" cy="114" r="11" fill="#ffb07a"/><path d="M40 104q-3 6 0 20" stroke="#e8875a" stroke-width="1.5" fill="none"/><path d="M41 103q5-7 12-3q-6 5-12 3z" fill="#4c8b3b"/>
+      <text x="40" y="104" text-anchor="middle" font-family="Nunito,sans-serif" font-weight="800" font-size="8" fill="#ffe2c8" letter-spacing="1">PÊCHE</text>
+    </svg>
+  </div>
+
+  <div class="title-block">
+    <div class="eyebrow">✦ 1er → 25 décembre ✦</div>
+    <h1>Le calendrier<br>du <em>love</em> de la vida</h1>
+    <p class="subtitle">Une case par jour, un petit mot rien que pour toi ❤</p>
+  </div>
+
+  <div class="can-wrap right" id="can-sumol">
+    <svg class="can-hat" aria-hidden="true"><use href="#santa-hat"/></svg>
+    <img class="can" src="img/sumol.png" alt="Canette de Sumol ananas" onerror="this.parentNode.classList.add('fallback')">
+    <svg class="can can-svg" viewBox="0 0 80 150" aria-label="Canette de Sumol ananas">
+      <defs><linearGradient id="g-sm" x1="0" x2="1"><stop offset="0" stop-color="#b8901a"/><stop offset=".45" stop-color="#ffe04a"/><stop offset="1" stop-color="#b8901a"/></linearGradient></defs>
+      <rect x="6" y="10" width="68" height="132" rx="10" fill="url(#g-sm)"/>
+      <rect x="10" y="2" width="60" height="12" rx="5" fill="url(#g-metal)"/>
+      <rect x="10" y="138" width="60" height="10" rx="5" fill="url(#g-metal)"/>
+      <path d="M6 96q34-18 68 0v14q-34-18-68 0z" fill="#1b5fae"/>
+      <text x="40" y="66" text-anchor="middle" font-family="Fraunces,serif" font-weight="800" font-size="19" fill="#1b5fae" font-style="italic">Sumol</text>
+      <text x="40" y="80" text-anchor="middle" font-family="Nunito,sans-serif" font-weight="800" font-size="8" fill="#7a5a00" letter-spacing="1">ANANÁS</text>
+      <path d="M34 120l-2-10 6 6 2-9 2 9 6-6-2 10z" fill="#3f8a3a"/><ellipse cx="40" cy="128" rx="7" ry="9" fill="#d98a1c"/><path d="M35 123l10 10 M45 123l-10 10" stroke="#a8620c" stroke-width="1"/>
+    </svg>
+  </div>
+</header>
+
+<div class="cats-row" aria-hidden="true">
+  <svg class="cat-peek" viewBox="0 0 84 64">
+    <path class="tail" d="M70 56q14-10 8-30" fill="none" stroke="#2a0610" stroke-width="6" stroke-linecap="round"/>
+    <ellipse cx="44" cy="58" rx="28" ry="12" fill="#2a0610"/>
+    <circle cx="30" cy="40" r="16" fill="#2a0610"/>
+    <path d="M17 32l1-14 9 8z M43 32l-1-14-9 8z" fill="#2a0610"/>
+    <ellipse cx="25" cy="40" rx="2.6" ry="3.4" fill="#e6b85c"/><ellipse cx="35" cy="40" rx="2.6" ry="3.4" fill="#e6b85c"/>
+  </svg>
+  <div class="progress" id="progress"></div>
+  <svg class="cat-peek" viewBox="0 0 84 64" style="transform:scaleX(-1)">
+    <path class="tail" d="M70 56q14-10 8-30" fill="none" stroke="#2a0610" stroke-width="6" stroke-linecap="round"/>
+    <ellipse cx="44" cy="58" rx="28" ry="12" fill="#2a0610"/>
+    <circle cx="30" cy="40" r="16" fill="#2a0610"/>
+    <path d="M17 32l1-14 9 8z M43 32l-1-14-9 8z" fill="#2a0610"/>
+    <path d="M22 40q3 2 6 0 M32 40q3 2 6 0" stroke="#e6b85c" stroke-width="1.8" fill="none" stroke-linecap="round"/>
+  </svg>
+</div>
+
+<div class="countdown-wrap">
+  <div class="countdown" id="countdown" aria-live="off">
+    <span class="cd-label" id="cd-label">case 4 dans</span>
+    <span class="cd-time"><span id="cd-h">00</span><i>:</i><span id="cd-m">00</span><i>:</i><span id="cd-s">00</span></span>
+  </div>
+</div>
+
+<main>
+  <div class="board">
+    <div class="grid" id="grid"></div>
+  </div>
+</main>
+
+<footer>fait avec amour, des chats et beaucoup de Fuze Tea 🐾</footer>
+
+<!-- ===================== Modal ===================== -->
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="m-day">
+  <div class="card">
+    <div class="hearts" id="hearts"></div>
+    <svg class="card-cat" aria-hidden="true"><use href="#cat-santa"/></svg>
+    <button class="x" id="m-x" aria-label="Fermer">×</button>
+    <div class="day" id="m-day">Jour 1</div>
+    <p class="msg" id="m-msg"></p>
+    <div class="sign">— ton chéri 🐱</div>
+    <button class="close" id="m-close">Je ferme (mais je reviens demain)</button>
+  </div>
+</div>
+
+<script>
+/* =========================================================
+   LES 25 PETITS MOTS
+   ========================================================= */
+/* Les 25 mots sont chiffrés (AES-256-GCM, clé dérivée du mot de passe) :
+   ils ne sont lisibles qu'après avoir tapé le bon mot de passe. */
+const ENCRYPTED = {"salt": "JlSVPgN8maeVXBCs1W1z6Q==", "iv": "8ylHt2lCsQC0pPTp", "ct": "RrZNXVJ19D6+j4mwUWM9QfQvG8cQQdZ5c99z0sgB77x1jQRspYEK2rSXGoO/FnMj/eLLHWzom41ToIQdxRRo1yjvMOl/tF+qqK39sjAx++8MZkAHS4/HmOfEejA8Km8iYJF0alRg7M+gfA65m6cZHRDp7/6m7prKivws+Mls8wmKJpSS6VSbjxH2um3Wi5zjVjDEC2HZLaxwiJ8rpPiCi6YJcEmuP//PQgV9V4lgwNr9x1Jt7pe3CX02Zs8VKnY2rTZ+WQqg7/W3AJzfrf8WLPZIXLURk2g4nogOpxfMrVsxY9BBxuS5rPqpIk+E8eCoFDcaisq4/SgXieGkYeLN0g9wvH0XFx2ffyZ960ajtMswkve9myPQNWUOiAzM47aG+eW3tEvEzYUPmfCCuZgMlRa9ABOcfhyzbiX3A/FJaJhh9WsJFLfXEEX21zwHdh+uhsEvjS7SpU4l7+GS6iAPYJmqsNUGUnfzi27e4aq03XaOn2YV/LlGf433rfS7Wioo3lrXL9phb3Rgtr8JEXHx/wGzdsrvULY+ZQbMCpHy9RB45j6WypB7STn7dszs8iadMJU02sYMpCFMUzKmkMonW2LrIgVdawmo8Sc37OlADfdobXqTSd3EuXVj4rFp0tlklehcwMqv5Va1PgbUVwfYkg3he1vBeRxTdysAYINi7hd588Lpucf9iOzQ2IJEhD3jjsg0bL1cdAYgm+Ag93Eb/yuoEd5Yrb0u4lmbDmQ3Kf2f6Vq+i+UxXBu9RoNPtlmg4P5jK+U7u+VVGC0F5Qs7zJGAZwG8SwCHQHrJcaVrr98scorBK+NH4iDrLRse1ykMIB+6usYELZ2t54X3jmDKagzpaqOlII2EuxW8VIo9OZotIWtW5w+x/YmJ7txwf8DRY7DefwHimMI32b+6Cq7TRAc8ZFpCi9KrDFGY5g7Hbq1cVP+yZeehA77tppDkUrxPGdyMIas5bcUxsn6TnSsDFvO362ZT6gcDi5rV2EsI/f+3Qa1Q5JomNOEqHSeI/rg6dm2DVE4QHy5bOcrYVXpb1iZOgd9YMioHLgDTOrUjPZw4mBR45mIWHawXbhDDLY+lqVUZG9IP5uz5TI/BxGhtXzpPR6+KLIKg6fW9jaF3CxOrMvTPPMM3GFoYWTr0Yia35wbqK9twpJ4v01K6te39sorzYr8iS6iyRa2qF5zA3sZXxfazrF8BxAtMpJGn5A7DCKfql89apgLInrbL+nZ65SusVlNnt/0uYysPmz4N/efapM2NilpadAerl07YCJBexZwtTWpBPvASQ+ah+e5KN9hb8Ej7tH5enVDrZ7kd68mg15wOYoTO3cGy70tAujAD/hdgSFCMlU9KtKY8rHEsA02smmmEmb+xBY/t96nbRsP+oe1hkEb4Tl6qB87d5asV4SlKnn4R1MhGMvFQAcCt31P7Opa2AJfAMoppKmzhRRxBawixOtUptxD1ajM+Rnu4aPSAr0iK0Leu9WXtG8TcNwZnS5YP1Sgn+YyyXah7ZD7iZ4ociOYATTLwi4pGDvi1F6+ajSx8u2fCkFkyZnH0559EmPJN6bII3gE3lBLpkVuUpYT1jSIPykyMg76VKQDWGAMNQL+j770fLGGJI0Qt/1dQkvmdQDfMroHbm3R6roZz9q3zjqSXI8pXmD0vgOgvHv8lwC+gF+Ei8lJkOfSv7lJjweE434KKllcssJKYZJbaB0ktP5Ixxy8Wqx/rJsSgJbcCMmtObBc="};
+let MESSAGES = {};
+
+/* ?test dans l'URL = tout débloqué (pour tester) */
+const TEST = new URLSearchParams(location.search).has("test");
+const STORE = "cal-love-vida-open";
+
+/* ordre mélangé des cases 1→24 (fixe, façon vrai calendrier) ; le 25 est la grande case en bas */
+const ORDER = [7,18,2,24, 11,15,4,21, 9,13,1,16, 6,20,10,23, 3,14,19,22, 5,12,17,8, 25];
+const SPECIAL = 25;
+
+/* Jour de décembre débloqué aujourd'hui, selon l'heure du téléphone :
+   0 = rien (avant le 1er déc), 25 = tout. Janvier–octobre : tout ouvert (après Noël). */
+function unlockedUpTo(){
+  if (TEST) return 25;
+  const n = new Date();
+  if (n.getMonth() === 11) return Math.min(n.getDate(), 25);
+  if (n.getMonth() === 10) return 0;   // novembre : patience
+  return 25;
+}
+function todayDay(){
+  const n = new Date(); return n.getMonth() === 11 && n.getDate() <= 25 ? n.getDate() : 0;
+}
+const isUnlocked = day => day <= unlockedUpTo();
+
+function loadOpen(){ try{ return new Set(JSON.parse(localStorage.getItem(STORE) || "[]")); }catch(e){ return new Set(); } }
+function saveOpen(s){ try{ localStorage.setItem(STORE, JSON.stringify([...s])); }catch(e){} }
+
+const opened = loadOpen();
+const grid = document.getElementById("grid");
+const cells = {};
+
+ORDER.forEach((day, i) => {
+  const cell = document.createElement("div");
+  cell.className = "cell" + (day === SPECIAL ? " special" : "");
+  const style = day === SPECIAL ? "s0" : "s" + ((day * 7 + i) % 4);
+  cell.innerHTML = `
+    <div class="inside">
+      <svg class="mini-cat" viewBox="0 0 100 70" aria-hidden="true"><use href="#cat-sleep"/></svg>
+      <small>relire le ${day} ♡</small>
+    </div>
+    <button class="door ${style}">
+      <span class="num">${day}</span>
+      ${day === SPECIAL ? '<span class="xmas">Joyeux Noël</span>' : ""}
+      <span class="knob"></span>
+      <span class="lock" aria-hidden="true">🔒</span>
+    </button>`;
+
+  const door = cell.querySelector(".door");
+  door.addEventListener("click", () => {
+    if (!isUnlocked(day)) {
+      door.classList.remove("shake"); void door.offsetWidth; door.classList.add("shake");
+      const wait = day - unlockedUpTo();
+      toast(unlockedUpTo() === 0
+        ? `Patience mon cœur… on commence le 1er décembre 🐾`
+        : `Patience mon cœur… encore ${wait} dodo${wait > 1 ? "s" : ""} 🐾`);
+      return;
+    }
+    cell.classList.add("open");
+    opened.add(day); saveOpen(opened); refresh();
+    setTimeout(() => showMessage(day), 650);
+  });
+  cell.querySelector(".inside").addEventListener("click", () => showMessage(day));
+  cells[day] = cell;
+  grid.appendChild(cell);
+});
+
+/* Met à jour toutes les cases selon la date du jour */
+function refresh(){
+  const upTo = unlockedUpTo(), today = todayDay();
+  for (const [d, cell] of Object.entries(cells)){
+    const day = +d, door = cell.querySelector(".door");
+    const unlocked = day <= upTo, isOpen = unlocked && opened.has(day);
+    door.classList.toggle("locked", !unlocked);
+    door.classList.toggle("today", unlocked && day === today && !isOpen);
+    door.classList.toggle("ready", unlocked && day !== today && !isOpen);
+    cell.classList.toggle("open", isOpen);
+    door.setAttribute("aria-label", `Jour ${day}` + (unlocked ? (isOpen ? "" : " — à ouvrir !") : " (pas encore !)"));
+  }
+  updateProgress();
+}
+
+/* Re-vérifie la date : quand elle revient sur l'onglet, et pile à minuit */
+function scheduleMidnight(){
+  const n = new Date(), next = new Date(n.getFullYear(), n.getMonth(), n.getDate() + 1, 0, 0, 2);
+  setTimeout(() => { refresh(); scheduleMidnight(); }, next - n);
+}
+document.addEventListener("visibilitychange", () => { if (!document.hidden) refresh(); });
+window.addEventListener("pageshow", refresh);
+scheduleMidnight();
+
+/* ---------- modal ---------- */
+const modal = document.getElementById("modal");
+function showMessage(day){
+  document.getElementById("m-day").textContent = `✦ ${day} décembre ✦`;
+  document.getElementById("m-msg").textContent = MESSAGES[day] || "…";
+  modal.classList.add("show");
+  burstHearts();
+  document.getElementById("m-close").focus();
+}
+function closeModal(){ modal.classList.remove("show"); }
+document.getElementById("m-close").onclick = closeModal;
+document.getElementById("m-x").onclick = closeModal;
+modal.addEventListener("click", e => { if (e.target === modal) closeModal(); });
+document.addEventListener("keydown", e => { if (e.key === "Escape") closeModal(); });
+
+function burstHearts(){
+  const box = document.getElementById("hearts"); box.innerHTML = "";
+  const icons = ["❤","💕","🐾","✨","❤"];
+  for (let i = 0; i < 18; i++){
+    const h = document.createElement("span");
+    h.className = "heart";
+    h.textContent = icons[i % icons.length];
+    h.style.left = Math.random()*100 + "%";
+    h.style.animationDelay = Math.random()*0.8 + "s";
+    h.style.fontSize = 14 + Math.random()*16 + "px";
+    box.appendChild(h);
+  }
+}
+
+/* ---------- petit toast ---------- */
+let toastEl;
+function toast(text){
+  if (!toastEl){
+    toastEl = document.createElement("div");
+    Object.assign(toastEl.style,{position:"fixed",left:"50%",bottom:"24px",translate:"-50% 0",background:"#fbefe3",color:"#3d0a17",
+      padding:"12px 20px",borderRadius:"999px",font:"700 15px Nunito,sans-serif",boxShadow:"0 10px 30px rgba(0,0,0,.4)",
+      zIndex:120,transition:"opacity .3s",maxWidth:"calc(100% - 32px)",textAlign:"center"});
+    document.body.appendChild(toastEl);
+  }
+  toastEl.textContent = text; toastEl.style.opacity = 1;
+  clearTimeout(toastEl._t); toastEl._t = setTimeout(() => toastEl.style.opacity = 0, 2200);
+}
+
+/* ---------- progression ---------- */
+function updateProgress(){
+  const upTo = unlockedUpTo();
+  const n = [...opened].filter(d => d <= upTo).length;
+  const toOpen = upTo - n;
+  document.getElementById("progress").textContent =
+    upTo === 0 ? "rendez-vous le 1er décembre ✨" :
+    n === 25 ? "Joyeux Noël ❤ 25/25" :
+    toOpen > 0 ? `${toOpen} case${toOpen > 1 ? "s" : ""} à ouvrir ✨` :
+    `${n} / 25 · à demain ❤`;
+}
+refresh();
+
+/* ---------- déverrouillage par mot de passe ---------- */
+const PW_STORE = "cal-love-vida-pw";
+const b64 = str => Uint8Array.from(atob(str), c => c.charCodeAt(0));
+async function decryptMessages(pw){
+  const enc = new TextEncoder();
+  const base = await crypto.subtle.importKey("raw", enc.encode(pw), "PBKDF2", false, ["deriveKey"]);
+  const key = await crypto.subtle.deriveKey(
+    { name: "PBKDF2", salt: b64(ENCRYPTED.salt), iterations: 250000, hash: "SHA-256" },
+    base, { name: "AES-GCM", length: 256 }, false, ["decrypt"]);
+  const plain = await crypto.subtle.decrypt({ name: "AES-GCM", iv: b64(ENCRYPTED.iv) }, key, b64(ENCRYPTED.ct));
+  return JSON.parse(new TextDecoder().decode(plain));
+}
+async function tryUnlock(pw, remember){
+  try{
+    MESSAGES = await decryptMessages(pw);
+  }catch(e){ return false; }
+  if (remember){ try{ localStorage.setItem(PW_STORE, pw); }catch(e){} }
+  document.body.classList.remove("locked-site");
+  refresh();
+  return true;
+}
+document.getElementById("gate-form").addEventListener("submit", async e => {
+  e.preventDefault();
+  const input = document.getElementById("gate-pw"), btn = document.getElementById("gate-btn"), err = document.getElementById("gate-err");
+  const pw = input.value.trim();
+  if (!pw) return;
+  btn.disabled = true; btn.textContent = "…"; err.textContent = "";
+  const ok = await tryUnlock(pw, true);
+  btn.disabled = false; btn.textContent = "Ouvrir 🔓";
+  if (!ok){
+    err.textContent = "Raté ! Essaie encore 😼";
+    const card = document.getElementById("gate-form");
+    card.classList.remove("shake"); void card.offsetWidth; card.classList.add("shake");
+    input.select();
+  }
+});
+(async () => {
+  let saved = null;
+  try{ saved = localStorage.getItem(PW_STORE); }catch(e){}
+  if (saved && await tryUnlock(saved, false)) return;
+  try{ localStorage.removeItem(PW_STORE); }catch(e){}
+  document.getElementById("gate-pw").focus();
+})();
+
+/* ---------- countdown jusqu'à la prochaine case (minuit) ---------- */
+function tickCountdown(){
+  const box = document.getElementById("countdown");
+  const upTo = unlockedUpTo();
+  if (upTo >= 25){
+    box.classList.add("done");
+    document.getElementById("cd-label").textContent = "Toutes les cases sont ouvertes · Joyeux Noël ❤";
+    return;
+  }
+  const now = new Date();
+  // prochaine ouverture : minuit ce soir (ou le 1er décembre si on est avant)
+  const target = upTo === 0
+    ? new Date(now.getFullYear(), 11, 1)
+    : new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1);
+  let diff = Math.max(0, Math.floor((target - now) / 1000));
+  const h = Math.floor(diff / 3600), m = Math.floor(diff % 3600 / 60), sec = diff % 60;
+  const pad = n => String(n).padStart(2, "0");
+  document.getElementById("cd-label").textContent = `case ${upTo + 1} dans`;
+  document.getElementById("cd-h").textContent = pad(h);
+  document.getElementById("cd-m").textContent = pad(m);
+  document.getElementById("cd-s").textContent = pad(sec);
+  if (diff === 0) setTimeout(refresh, 1200);
+}
+tickCountdown();
+setInterval(tickCountdown, 1000);
+
+/* ---------- neige ---------- */
+const snow = document.getElementById("snow");
+const flakes = ["❄","❅","❆","•","•"];
+for (let i = 0; i < 40; i++){
+  const f = document.createElement("span");
+  f.className = "flake";
+  f.textContent = flakes[i % flakes.length];
+  f.style.left = Math.random()*100 + "vw";
+  f.style.fontSize = 8 + Math.random()*14 + "px";
+  f.style.animationDuration = 8 + Math.random()*12 + "s";
+  f.style.animationDelay = -Math.random()*20 + "s";
+  f.style.setProperty("--drift", (Math.random()*80-40) + "px");
+  f.style.opacity = .3 + Math.random()*.6;
+  snow.appendChild(f);
+}
+
+/* ---------- guirlande ---------- */
+(function(){
+  const g = document.getElementById("garland");
+  const colors = ["#e6b85c","#c9303f","#2f6b52","#fbefe3","#e8a3b0"];
+  let html = '<path d="M0 8 Q 50 34 100 8 T 200 8 T 300 8 T 400 8 T 500 8 T 600 8 T 700 8 T 800 8 T 900 8 T 1000 8" fill="none" stroke="#1f4d3a" stroke-width="3"/>';
+  for (let i = 0; i < 20; i++){
+    const x = 25 + i*50;
+    const y = 8 + 26*Math.sin(Math.PI*((x%100)/100)) * 0.8;
+    html += `<g class="bulb"><rect x="${x-3}" y="${y-2}" width="6" height="6" fill="#2a0610"/><ellipse cx="${x}" cy="${y+12}" rx="7" ry="10" fill="${colors[i%colors.length]}"/></g>`;
+  }
+  g.innerHTML = html;
+})();
+</script>
+</body>
+</html>
